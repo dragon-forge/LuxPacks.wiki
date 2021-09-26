@@ -27,19 +27,19 @@ Inside the `main` function, you'll be adding support for Tile Entities from mods
 
 A good example of this is ProjectRed lamps. (we'll be using them for this example)
 
-First off, point on the block that has a tile entity, and run `/lux picktile`. You will get the tile type, and some information about it is going to be dumped to console.
+First off, point on the block that has a tile entity, and run `/lux picktile`. You will get the tile type, and some information about it is going to be dumped to the console.
 
 Then, using the tile type (path to tile class), inside the `main` function add a new call:
 `addTileScript("mrtjp.projectred.illumination.TileLamp", "scripts/lamp.js");`
 
-Where the first string is a tile type, and the second one is full path (within the `PACK` to the script that is going to handle this tile entity)
+Where the first string is a tile type, and the second one is the full path (within the `PACK` to the script that is going to handle this tile entity)
 
 After that, create the respective js file specified by the second parameter. In our example, the file must be located at `PACK/scripts/lamp.js`.
 
-The script must contain `function light(world, pos, tile)`, the third parameter is the instance of tile entity that is going to be handled.
+The script must contain `function light(world, pos, tile, rawTile)`, the third and fourth parameter is the instance of tile entity that is going to be handled. The difference between `tile` and `rawTile` is usually non-existent, but some tiles like Minecraft's may have obfuscation, which is solved by wrapping a tile and creating identically-named fields for easy access. If you see "WRAP FOR USE IN JS" in the tile entity export, then you are going to deal with the wrapper on the third argument. If you do not care about the wrapper, use the fourth one.
 
 To create a new light source, call `Light.builder().pos(pos).color(0xFFFFFF, false).radius(15).build()`.
-The chain may be modified as you wish, but must contain `pos`, `color` and `radius` calls to the builder.
+The chain may be modified as you wish, but must contain `pos`, `color`, and `radius` calls to the builder.
 
 To add light source, call `add(<Light>)`
 
@@ -47,7 +47,7 @@ All other logic within the `light` function is up to you! You should be able to 
 
 ## Step 5
 After you're done with setting up lights, it's time to share your work!
-To do that, simply select all files within `PACK`'s folder, and ZIP them. The resulting zip should contain all files in it's root. If that's true, then you can put that zip file in your `/.minecraft/luxpacks/` and enable in-game!
+To do that, simply select all files within `PACK`'s folder, and ZIP them. The resulting zip should contain all files in its root. If that's true, then you can put that zip file in your `/.minecraft/luxpacks/` and enable in-game!
 
 
 
